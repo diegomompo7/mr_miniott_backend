@@ -47,7 +47,7 @@ class CorsSettings(BaseSettings):
     """CORS settings, read when main.py is imported (before the app starts), so every field needs a default."""
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
-    
+
     cors_allow_origins: Annotated[list[Origin], NoDecode] = []
 
     @field_validator("cors_allow_origins", mode="before")
