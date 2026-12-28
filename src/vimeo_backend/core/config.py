@@ -5,6 +5,7 @@ from uuid import UUID
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
+# Scheme and host (and port), without path or trailing slash: exactly what the browser sends in the Origin header.
 Origin = Annotated[str, Field(pattern=r"^https?://[^/\s]+$")]
 
 
@@ -43,15 +44,16 @@ class Settings(BaseSettings):
 
 
 class CorsSettings(BaseSettings):
-    """CORS settings, read when main.py is imported (before the app starts), so every fields needs a default."""
+    """CORS settings, read when main.py is imported (before the app starts), so every field needs a default."""
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
+    
     cors_allow_origins: Annotated[list[Origin], NoDecode] = []
 
     @field_validator("cors_allow_origins", mode="before")
     @classmethod
-    def split_originals(cls, value: object) -> object:
-        """Read CORS_ALLOW_ORIGINS as a come-separated list; empty means no origin is allowed."""
+    def split_origins(cls, value: object) -> object:
+        """Read CORS_ALLOW_ORIGINS as a comma-separated list; empty means no origin is allowed."""
         if isinstance(value, str):
             return [origin.strip() for origin in value.split(",") if origin.strip()]
         return value
