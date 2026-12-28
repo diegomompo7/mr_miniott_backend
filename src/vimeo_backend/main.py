@@ -9,7 +9,8 @@ from vimeo_backend.auth.dependencies import create_jwks_client
 from vimeo_backend.auth.router import router as auth_router
 from vimeo_backend.catalog.router import admin_router as catalog_admin_router
 from vimeo_backend.catalog.router import public_router as catalog_public_router
-from vimeo_backend.core.config import get_settings
+from vimeo_backend.core.config import CorsSettings, get_settings
+from vimeo_backend.core.cors import add_cors
 from vimeo_backend.core.logging_config import configure_logging
 from vimeo_backend.db.session import SessionDep, create_engine
 from vimeo_backend.videos.providers.factory import open_video_provider
@@ -32,6 +33,8 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
 
 
 app = FastAPI(title="Vimeo Backend", lifespan=lifespan)
+add_cors(app, CorsSettings().cors_allow_origins)
+
 
 app.include_router(auth_router)
 app.include_router(catalog_public_router)
