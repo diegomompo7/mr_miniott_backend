@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from vimeo_backend.core.config import Settings
+from mr_miniott_backend.core.config import Settings
 
 
 def create_engine(settings: Settings) -> AsyncEngine:

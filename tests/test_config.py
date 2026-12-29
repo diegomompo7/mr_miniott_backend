@@ -4,7 +4,7 @@ from uuid import UUID
 import pytest
 from pydantic import ValidationError
 
-from vimeo_backend.core.config import Settings
+from mr_miniott_backend.core.config import Settings
 
 MakeSettings = Callable[..., Settings]
 

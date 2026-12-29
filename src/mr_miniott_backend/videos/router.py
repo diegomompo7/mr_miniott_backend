@@ -4,14 +4,14 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 
-from vimeo_backend.auth.dependencies import require_admin
-from vimeo_backend.core.config import Settings, get_settings
-from vimeo_backend.db.session import SessionDep
-from vimeo_backend.videos import service
-from vimeo_backend.videos.providers import mux_webhook
-from vimeo_backend.videos.providers.base import VideoProviderError
-from vimeo_backend.videos.providers.factory import VideoProviderDep
-from vimeo_backend.videos.schemas import (
+from mr_miniott_backend.auth.dependencies import require_admin
+from mr_miniott_backend.core.config import Settings, get_settings
+from mr_miniott_backend.db.session import SessionDep
+from mr_miniott_backend.videos import service
+from mr_miniott_backend.videos.providers import mux_webhook
+from mr_miniott_backend.videos.providers.base import VideoProviderError
+from mr_miniott_backend.videos.providers.factory import VideoProviderDep
+from mr_miniott_backend.videos.schemas import (
     PublicVideoOut,
     VideoCreateIn,
     VideoFilters,

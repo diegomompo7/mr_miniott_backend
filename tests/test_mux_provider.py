@@ -3,8 +3,8 @@ import json
 import httpx
 import pytest
 
-from vimeo_backend.videos.providers.base import ProviderVideoState, VideoProviderError, VideoStatus
-from vimeo_backend.videos.providers.mux import MuxProvider
+from mr_miniott_backend.videos.providers.base import ProviderVideoState, VideoProviderError, VideoStatus
+from mr_miniott_backend.videos.providers.mux import MuxProvider
 
 pytestmark = pytest.mark.anyio
 

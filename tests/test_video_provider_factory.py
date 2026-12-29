@@ -2,9 +2,9 @@ from collections.abc import Callable
 
 import pytest
 
-from vimeo_backend.core.config import Settings
-from vimeo_backend.videos.providers.factory import open_video_provider
-from vimeo_backend.videos.providers.mux import MuxProvider
+from mr_miniott_backend.core.config import Settings
+from mr_miniott_backend.videos.providers.factory import open_video_provider
+from mr_miniott_backend.videos.providers.mux import MuxProvider
 
 pytestmark = pytest.mark.anyio
 

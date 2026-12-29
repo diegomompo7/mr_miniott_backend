@@ -3,9 +3,9 @@ from typing import NoReturn
 import pytest
 from fastapi.testclient import TestClient
 
-from vimeo_backend.catalog import service
-from vimeo_backend.catalog.models import Artist, CatalogItem, Style
-from vimeo_backend.catalog.schemas import CatalogKind
+from mr_miniott_backend.catalog import service
+from mr_miniott_backend.catalog.models import Artist, CatalogItem, Style
+from mr_miniott_backend.catalog.schemas import CatalogKind
 
 
 def raise_error(error: type[Exception]):

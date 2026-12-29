@@ -4,12 +4,12 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
-from vimeo_backend.auth.dependencies import require_admin
-from vimeo_backend.auth.schemas import AdminOut
-from vimeo_backend.core.config import Settings
-from vimeo_backend.db.session import get_session
-from vimeo_backend.main import app
-from vimeo_backend.videos.providers.factory import get_video_provider
+from mr_miniott_backend.auth.dependencies import require_admin
+from mr_miniott_backend.auth.schemas import AdminOut
+from mr_miniott_backend.core.config import Settings
+from mr_miniott_backend.db.session import get_session
+from mr_miniott_backend.main import app
+from mr_miniott_backend.videos.providers.factory import get_video_provider
 
 TEST_SETTINGS = {
     "database_url": "postgresql://user:pass@host:5432/db",

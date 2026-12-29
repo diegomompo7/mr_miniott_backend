@@ -5,9 +5,9 @@ from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jwt import PyJWKClient
 
-from vimeo_backend.auth import service
-from vimeo_backend.auth.schemas import AdminOut
-from vimeo_backend.core.config import Settings, get_settings
+from mr_miniott_backend.auth import service
+from mr_miniott_backend.auth.schemas import AdminOut
+from mr_miniott_backend.core.config import Settings, get_settings
 
 logger = logging.getLogger(__name__)
 

@@ -4,7 +4,7 @@ import hmac
 import pytest
 from pydantic import SecretStr
 
-from vimeo_backend.videos.providers.mux_webhook import (
+from mr_miniott_backend.videos.providers.mux_webhook import (
     InvalidWebhookSignatureError,
     WebhookNotConfiguredError,
     extract_video_ids,

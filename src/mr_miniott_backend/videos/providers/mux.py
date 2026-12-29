@@ -2,7 +2,7 @@ from typing import Any
 
 import httpx
 
-from vimeo_backend.videos.providers.base import (
+from mr_miniott_backend.videos.providers.base import (
     PreparedUpload,
     ProviderVideoState,
     VideoProviderError,
