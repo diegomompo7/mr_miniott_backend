@@ -10,9 +10,9 @@ from jwt import PyJWKClient
 from jwt.algorithms import ECAlgorithm
 from jwt.exceptions import PyJWKClientConnectionError
 
-from vimeo_backend.auth.dependencies import create_jwks_client, get_jwks_client, require_admin
-from vimeo_backend.core.config import Settings, get_settings
-from vimeo_backend.main import app
+from mr_miniott_backend.auth.dependencies import create_jwks_client, get_jwks_client, require_admin
+from mr_miniott_backend.core.config import Settings, get_settings
+from mr_miniott_backend.main import app
 
 MakeSettings = Callable[..., Settings]
 

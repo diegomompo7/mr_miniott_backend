@@ -2,8 +2,8 @@ import jwt
 from jwt import PyJWKClient
 from jwt.exceptions import InvalidTokenError, PyJWKClientConnectionError, PyJWKClientError, PyJWKSetError
 
-from vimeo_backend.auth.schemas import AdminOut
-from vimeo_backend.core.config import Settings
+from mr_miniott_backend.auth.schemas import AdminOut
+from mr_miniott_backend.core.config import Settings
 
 SUPABASE_AUDIENCE = "authenticated"
 ALLOWED_ALGORITHMS = ["ES256"]

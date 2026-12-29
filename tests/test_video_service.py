@@ -3,11 +3,11 @@ import logging
 import pytest
 from sqlalchemy import Select
 
-from vimeo_backend.catalog.models import Artist, Branding, ClassType, Style
-from vimeo_backend.videos import service
-from vimeo_backend.videos.models import Video
-from vimeo_backend.videos.providers.base import PreparedUpload, ProviderVideoState, VideoProviderError, VideoStatus
-from vimeo_backend.videos.schemas import VideoCreateIn, VideoFilters, VideoUpdateIn
+from mr_miniott_backend.catalog.models import Artist, Branding, ClassType, Style
+from mr_miniott_backend.videos import service
+from mr_miniott_backend.videos.models import Video
+from mr_miniott_backend.videos.providers.base import PreparedUpload, ProviderVideoState, VideoProviderError, VideoStatus
+from mr_miniott_backend.videos.schemas import VideoCreateIn, VideoFilters, VideoUpdateIn
 
 pytestmark = pytest.mark.anyio
 
@@ -284,7 +284,7 @@ async def test_list_admin_videos_still_lists_when_provider_fails(caplog: pytest.
     assert session.commits == 0
     assert caplog.record_tuples == [
         (
-            "vimeo_backend.videos.service",
+            "mr_miniott_backend.videos.service",
             logging.WARNING,
             "Could not sync video 7: Mux responded 500 to GET /video/v1/uploads/up1 (cause: None)",
         )

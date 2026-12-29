@@ -5,18 +5,18 @@ from fastapi import FastAPI
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
-from vimeo_backend.auth.dependencies import create_jwks_client
-from vimeo_backend.auth.router import router as auth_router
-from vimeo_backend.catalog.router import admin_router as catalog_admin_router
-from vimeo_backend.catalog.router import public_router as catalog_public_router
-from vimeo_backend.core.config import CorsSettings, get_settings
-from vimeo_backend.core.cors import add_cors
-from vimeo_backend.core.logging_config import configure_logging
-from vimeo_backend.db.session import SessionDep, create_engine
-from vimeo_backend.videos.providers.factory import open_video_provider
-from vimeo_backend.videos.router import admin_router as videos_admin_router
-from vimeo_backend.videos.router import public_router as videos_public_router
-from vimeo_backend.videos.router import webhook_router as videos_webhook_router
+from mr_miniott_backend.auth.dependencies import create_jwks_client
+from mr_miniott_backend.auth.router import router as auth_router
+from mr_miniott_backend.catalog.router import admin_router as catalog_admin_router
+from mr_miniott_backend.catalog.router import public_router as catalog_public_router
+from mr_miniott_backend.core.config import CorsSettings, get_settings
+from mr_miniott_backend.core.cors import add_cors
+from mr_miniott_backend.core.logging_config import configure_logging
+from mr_miniott_backend.db.session import SessionDep, create_engine
+from mr_miniott_backend.videos.providers.factory import open_video_provider
+from mr_miniott_backend.videos.router import admin_router as videos_admin_router
+from mr_miniott_backend.videos.router import public_router as videos_public_router
+from mr_miniott_backend.videos.router import webhook_router as videos_webhook_router
 
 
 @asynccontextmanager
@@ -32,7 +32,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     await engine.dispose()
 
 
-app = FastAPI(title="Vimeo Backend", lifespan=lifespan)
+app = FastAPI(title="MR MiniOTT Backend", lifespan=lifespan)
 add_cors(app, CorsSettings().cors_allow_origins)
 
 

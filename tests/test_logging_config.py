@@ -2,7 +2,7 @@ import logging
 
 import pytest
 
-from vimeo_backend.core import logging_config
+from mr_miniott_backend.core import logging_config
 
 
 def test_configure_logging_sets_format_and_app_level(monkeypatch: pytest.MonkeyPatch) -> None:

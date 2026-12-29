@@ -1,6 +1,6 @@
 import logging
 
-APP_LOGGER = "vimeo_backend"
+APP_LOGGER = "mr_miniott_backend"
 LOG_FORMAT = "%(asctime)s %(levelname)s %(name)s: %(message)s"
 
 

@@ -4,9 +4,9 @@ from typing import Annotated
 
 from fastapi import Depends, Request
 
-from vimeo_backend.core.config import Settings
-from vimeo_backend.videos.providers.base import VideoProvider
-from vimeo_backend.videos.providers.mux import MuxProvider, create_mux_client
+from mr_miniott_backend.core.config import Settings
+from mr_miniott_backend.videos.providers.base import VideoProvider
+from mr_miniott_backend.videos.providers.mux import MuxProvider, create_mux_client
 
 
 @asynccontextmanager

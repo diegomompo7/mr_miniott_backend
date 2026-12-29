@@ -5,9 +5,9 @@ from fastapi.testclient import TestClient
 from httpx import Response
 from pydantic import ValidationError
 
-from vimeo_backend.core.config import CorsSettings
-from vimeo_backend.core.cors import add_cors
-from vimeo_backend.main import app
+from mr_miniott_backend.core.config import CorsSettings
+from mr_miniott_backend.core.cors import add_cors
+from mr_miniott_backend.main import app
 
 FRONTEND = "https://cms.example.com"
 

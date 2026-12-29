@@ -10,12 +10,12 @@ from typing import NoReturn
 import pytest
 from fastapi.testclient import TestClient
 
-from vimeo_backend.core.config import Settings, get_settings
-from vimeo_backend.main import app
-from vimeo_backend.videos import service
-from vimeo_backend.videos.models import Video
-from vimeo_backend.videos.providers.base import VideoProviderError
-from vimeo_backend.videos.schemas import VideoCreateIn, VideoFilters, VideoUpdateIn
+from mr_miniott_backend.core.config import Settings, get_settings
+from mr_miniott_backend.main import app
+from mr_miniott_backend.videos import service
+from mr_miniott_backend.videos.models import Video
+from mr_miniott_backend.videos.providers.base import VideoProviderError
+from mr_miniott_backend.videos.schemas import VideoCreateIn, VideoFilters, VideoUpdateIn
 
 NOW = datetime(2026, 12, 10, 12, 0, tzinfo=UTC)
 VIDEO_PAYLOAD = {
@@ -327,7 +327,7 @@ def test_provider_error_is_logged(
     assert response.status_code == 502
     assert caplog.record_tuples == [
         (
-            "vimeo_backend.videos.router",
+            "mr_miniott_backend.videos.router",
             logging.WARNING,
             "Video platform failed: Mux responded 404 to PATCH /video/v1/assets/as1 (cause: None)",
         )

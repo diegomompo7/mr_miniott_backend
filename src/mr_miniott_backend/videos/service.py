@@ -4,11 +4,11 @@ from collections.abc import Mapping, Sequence
 from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from vimeo_backend.catalog.schemas import CatalogKind
-from vimeo_backend.catalog.service import MODELS
-from vimeo_backend.videos.models import Video
-from vimeo_backend.videos.providers.base import VideoProvider, VideoProviderError, VideoStatus
-from vimeo_backend.videos.schemas import VideoCreateIn, VideoFilters, VideoUpdateIn
+from mr_miniott_backend.catalog.schemas import CatalogKind
+from mr_miniott_backend.catalog.service import MODELS
+from mr_miniott_backend.videos.models import Video
+from mr_miniott_backend.videos.providers.base import VideoProvider, VideoProviderError, VideoStatus
+from mr_miniott_backend.videos.schemas import VideoCreateIn, VideoFilters, VideoUpdateIn
 
 logger = logging.getLogger(__name__)
 

@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from vimeo_backend.main import app
+from mr_miniott_backend.main import app
 
 
 def test_health_returns_ok() -> None:

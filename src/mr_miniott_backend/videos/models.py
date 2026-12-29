@@ -12,7 +12,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, mapped_column
 
-from vimeo_backend.db.base import Base
+from mr_miniott_backend.db.base import Base
 
 
 class Video(Base):
