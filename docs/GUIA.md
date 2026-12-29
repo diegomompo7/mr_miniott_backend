@@ -1,4 +1,4 @@
-# Guía del proyecto vimeo-backend
+# Guía del proyecto mr_miniott_backend
 
 Esta guía explica, paso a paso y sin dar nada por sabido, cómo está construido este proyecto y por qué. Se actualiza cada vez que se añade algo nuevo.
 
@@ -28,7 +28,7 @@ Esta guía explica, paso a paso y sin dar nada por sabido, cómo está construid
 
 Una plataforma de vídeos de clases de baile. Los vídeos se guardan en una **plataforma de vídeo** externa y la gente los ve desde una web.
 
-La plataforma es **intercambiable**: mientras se desarrolla se usa **Mux** (tiene un plan gratuito para pruebas) y más adelante se añadirá **Vimeo**. El resto del backend no sabe cuál está usando (ver sección 8). Por eso el proyecto se sigue llamando `vimeo-backend`, aunque ahora mismo trabaje con Mux.
+La plataforma es **intercambiable**: mientras se desarrolla se usa **Mux** (tiene un plan gratuito para pruebas) y más adelante se añadirá **Vimeo**. El resto del backend no sabe cuál está usando (ver sección 8). Por eso el nombre del proyecto, `mr_miniott_backend`, no menciona ninguna plataforma. Hasta el 2026-12-29 se llamaba `vimeo-backend` (ver 13).
 
 Hay tres piezas:
 
@@ -125,7 +125,7 @@ Como Python lo gestiona uv, el comando `python` suelto puede no funcionar. Dentr
 ### 4.2 Crear el proyecto
 
 ```powershell
-uv init vimeo-backend
+uv init mr_miniott_backend
 ```
 
 Crea la carpeta con:
@@ -136,7 +136,7 @@ Crea la carpeta con:
 | `.python-version` | La versión de Python que usa el proyecto (`3.15`). |
 | `.gitignore` | Lista de archivos que git debe ignorar. |
 | `README.md` | Presentación corta del proyecto. |
-| `src/vimeo_backend/` | La carpeta donde vive el código. |
+| `src/mr_miniott_backend/` | La carpeta donde vive el código. |
 
 ### 4.3 Base de datos en Supabase
 
@@ -189,7 +189,7 @@ Datos iniciales:
 ### 4.5 Railway
 
 - Se comprobó que Railway puede conectarse a Supabase con un servicio de prueba temporal.
-- En el paso 6 se creó el servicio `vimeo-backend` conectado al repositorio, con todas las variables, y se borró el servicio de prueba. La API está en `https://vimeo-backend-production.up.railway.app` (ver 10.2).
+- En el paso 6 se creó el servicio `mr-miniott-backend` conectado al repositorio, con todas las variables, y se borró el servicio de prueba. La API está en `https://mr-miniott-backend-production.up.railway.app` (ver 10.2).
 
 ---
 
@@ -200,8 +200,8 @@ Objetivo: tener una API mínima que arranca, lee su configuración y se conecta 
 ### 5.1 Estructura de carpetas
 
 ```
-vimeo-backend/
-├─ src/vimeo_backend/
+mr_miniott_backend/
+├─ src/mr_miniott_backend/
 │  ├─ __init__.py          # vacío: marca la carpeta como paquete de Python
 │  ├─ main.py              # crea la aplicación y define las rutas
 │  ├─ core/
@@ -221,9 +221,9 @@ vimeo-backend/
 └─ uv.lock                 # versiones exactas instaladas (sí se sube a git)
 ```
 
-**¿Por qué los archivos `__init__.py` vacíos?** En Python, una carpeta con un `__init__.py` es un *paquete*: eso permite importar su contenido con `from vimeo_backend.core.config import ...`.
+**¿Por qué los archivos `__init__.py` vacíos?** En Python, una carpeta con un `__init__.py` es un *paquete*: eso permite importar su contenido con `from mr_miniott_backend.core.config import ...`.
 
-**¿Por qué los tests van fuera de `src/`?** Lo que hay dentro de `src/vimeo_backend/` es el código de la aplicación que se instala. Los tests no forman parte de la aplicación.
+**¿Por qué los tests van fuera de `src/`?** Lo que hay dentro de `src/mr_miniott_backend/` es el código de la aplicación que se instala. Los tests no forman parte de la aplicación.
 
 ### 5.2 Instalar las librerías
 
@@ -268,7 +268,7 @@ testpaths = ["tests"]
 | `[tool.pytest.ini_options]` | Configuración de pytest. |
 | `testpaths = ["tests"]` | Los tests están en la carpeta `tests`. |
 
-Se mantiene el bloque `[build-system]`: gracias a él, uv instala nuestro propio proyecto dentro de `.venv` como si fuera una librería más. Por eso podemos escribir `from vimeo_backend...` desde cualquier sitio, incluidos los tests.
+Se mantiene el bloque `[build-system]`: gracias a él, uv instala nuestro propio proyecto dentro de `.venv` como si fuera una librería más. Por eso podemos escribir `from mr_miniott_backend...` desde cualquier sitio, incluidos los tests.
 
 ### 5.4 `.gitignore`
 
@@ -300,7 +300,7 @@ Se usa el formato `postgresql://` (el mismo que en Railway) para que la variable
 
 > En el paso 5 se añaden a `.env.example` las variables de Mux y la de los mensajes de consola (`LOG_LEVEL`). Ver sección 8.
 
-### 5.6 `src/vimeo_backend/core/config.py` — la configuración
+### 5.6 `src/mr_miniott_backend/core/config.py` — la configuración
 
 ```python
 1  from functools import lru_cache
@@ -347,7 +347,7 @@ Se usa el formato `postgresql://` (el mismo que en Railway) para que la variable
 
 > En el paso 5 se añaden a `Settings` las opciones de la plataforma de vídeo y `log_level`. El archivo completo actualizado está en la sección 8.
 
-### 5.7 `src/vimeo_backend/db/session.py` — la conexión con la base de datos
+### 5.7 `src/mr_miniott_backend/db/session.py` — la conexión con la base de datos
 
 ```python
 1  from collections.abc import AsyncGenerator
@@ -361,7 +361,7 @@ Se usa el formato `postgresql://` (el mismo que en Railway) para que la variable
 9      create_async_engine,
 10 )
 11
-12 from vimeo_backend.core.config import Settings
+12 from mr_miniott_backend.core.config import Settings
 13
 14
 15 def create_engine(settings: Settings) -> AsyncEngine:
@@ -397,7 +397,7 @@ Dos ideas clave antes de leerlo:
 | 22 | `yield` entrega la sesión a la ruta. Cuando la ruta termina, la función continúa y la sesión se cierra. |
 | 25 | `SessionDep` es un atajo: en cualquier ruta, escribir `session: SessionDep` hace que FastAPI llame a `get_session` y nos pase la sesión. |
 
-### 5.8 `src/vimeo_backend/main.py` — la aplicación
+### 5.8 `src/mr_miniott_backend/main.py` — la aplicación
 
 ```python
 1  from collections.abc import AsyncGenerator
@@ -407,8 +407,8 @@ Dos ideas clave antes de leerlo:
 5  from sqlalchemy import text
 6  from sqlalchemy.ext.asyncio import async_sessionmaker
 7
-8  from vimeo_backend.core.config import get_settings
-9  from vimeo_backend.db.session import SessionDep, create_engine
+8  from mr_miniott_backend.core.config import get_settings
+9  from mr_miniott_backend.db.session import SessionDep, create_engine
 10
 11
 12 @asynccontextmanager
@@ -419,7 +419,7 @@ Dos ideas clave antes de leerlo:
 17     await engine.dispose()
 18
 19
-20 app = FastAPI(title="Vimeo Backend", lifespan=lifespan)
+20 app = FastAPI(title="MR MiniOTT Backend", lifespan=lifespan)
 21
 22
 23 @app.get("/health")
@@ -461,7 +461,7 @@ Dos ideas clave antes de leerlo:
 #### `tests/test_config.py`
 
 ```python
-1  from vimeo_backend.core.config import Settings
+1  from mr_miniott_backend.core.config import Settings
 2
 3
 4  def test_async_database_url_uses_asyncpg_driver() -> None:
@@ -489,7 +489,7 @@ Dos ideas clave antes de leerlo:
 ```python
 1  from fastapi.testclient import TestClient
 2
-3  from vimeo_backend.main import app
+3  from mr_miniott_backend.main import app
 4
 5
 6  def test_health_returns_ok() -> None:
@@ -705,7 +705,7 @@ Las capas separadas no son solo orden: permiten **probar cada parte por separado
 El código se agrupa **por funcionalidad**. Cada funcionalidad tiene su carpeta, y dentro de ella sus capas:
 
 ```
-src/vimeo_backend/
+src/mr_miniott_backend/
 ├─ catalog/          ← funcionalidad: catálogo
 │  ├─ router.py      ← capa 1
 │  ├─ schemas.py     ← capa 2
@@ -741,7 +741,7 @@ Los códigos HTTP son números estándar que indican cómo ha ido la petición: 
 ### 7.2 Archivos nuevos y modificados
 
 ```
-src/vimeo_backend/
+src/mr_miniott_backend/
 ├─ db/base.py            # NUEVO: clase común de todos los modelos
 ├─ catalog/              # NUEVO
 │  ├─ models.py          #   capa 3: las 4 tablas de catálogo
@@ -762,7 +762,7 @@ pyproject.toml           # CAMBIA: line-length pasa a 120
 
 ---
 
-### 7.3 `src/vimeo_backend/db/base.py`
+### 7.3 `src/mr_miniott_backend/db/base.py`
 
 ```python
 1  from sqlalchemy.orm import DeclarativeBase
@@ -780,7 +780,7 @@ pyproject.toml           # CAMBIA: line-length pasa a 120
 
 ---
 
-### 7.4 `src/vimeo_backend/catalog/models.py` (capa 3)
+### 7.4 `src/mr_miniott_backend/catalog/models.py` (capa 3)
 
 ```python
 1  from datetime import datetime
@@ -788,7 +788,7 @@ pyproject.toml           # CAMBIA: line-length pasa a 120
 3  from sqlalchemy import BigInteger, DateTime, Identity, Text, func
 4  from sqlalchemy.orm import Mapped, mapped_column
 5
-6  from vimeo_backend.db.base import Base
+6  from mr_miniott_backend.db.base import Base
 7
 8
 9  class CatalogItem(Base):
@@ -832,7 +832,7 @@ pyproject.toml           # CAMBIA: line-length pasa a 120
 
 ---
 
-### 7.5 `src/vimeo_backend/videos/models.py` (capa 3)
+### 7.5 `src/mr_miniott_backend/videos/models.py` (capa 3)
 
 ```python
 1  from datetime import datetime
@@ -848,7 +848,7 @@ pyproject.toml           # CAMBIA: line-length pasa a 120
 11 )
 12 from sqlalchemy.orm import Mapped, mapped_column
 13
-14 from vimeo_backend.db.base import Base
+14 from mr_miniott_backend.db.base import Base
 15
 16
 17 class Video(Base):
@@ -896,7 +896,7 @@ pyproject.toml           # CAMBIA: line-length pasa a 120
 
 ---
 
-### 7.6 `src/vimeo_backend/catalog/schemas.py` (capa 2)
+### 7.6 `src/mr_miniott_backend/catalog/schemas.py` (capa 2)
 
 ```python
 1  from enum import StrEnum
@@ -948,7 +948,7 @@ pyproject.toml           # CAMBIA: line-length pasa a 120
 
 ---
 
-### 7.7 `src/vimeo_backend/catalog/service.py` (capa 4)
+### 7.7 `src/mr_miniott_backend/catalog/service.py` (capa 4)
 
 ```python
 1  from collections.abc import Sequence
@@ -957,9 +957,9 @@ pyproject.toml           # CAMBIA: line-length pasa a 120
 4  from sqlalchemy.ext.asyncio import AsyncSession
 5  from sqlalchemy.orm import InstrumentedAttribute
 6
-7  from vimeo_backend.catalog.models import Artist, Branding, CatalogItem, ClassType, Style
-8  from vimeo_backend.catalog.schemas import CatalogKind
-9  from vimeo_backend.videos.models import Video
+7  from mr_miniott_backend.catalog.models import Artist, Branding, CatalogItem, ClassType, Style
+8  from mr_miniott_backend.catalog.schemas import CatalogKind
+9  from mr_miniott_backend.videos.models import Video
 10
 11 MODELS: dict[CatalogKind, type[CatalogItem]] = {
 12     CatalogKind.ARTIST: Artist,
@@ -1124,17 +1124,17 @@ Heredan de `Exception` (el error genérico de Python) y no añaden nada (`pass`)
 
 ---
 
-### 7.8 `src/vimeo_backend/catalog/router.py` (capa 1)
+### 7.8 `src/mr_miniott_backend/catalog/router.py` (capa 1)
 
 ```python
 1  from collections.abc import Sequence
 2
 3  from fastapi import APIRouter, HTTPException, status
 4
-5  from vimeo_backend.catalog import service
-6  from vimeo_backend.catalog.models import CatalogItem
-7  from vimeo_backend.catalog.schemas import CatalogItemIn, CatalogItemOut, CatalogKind, CatalogOut
-8  from vimeo_backend.db.session import SessionDep
+5  from mr_miniott_backend.catalog import service
+6  from mr_miniott_backend.catalog.models import CatalogItem
+7  from mr_miniott_backend.catalog.schemas import CatalogItemIn, CatalogItemOut, CatalogKind, CatalogOut
+8  from mr_miniott_backend.db.session import SessionDep
 9
 10 public_router = APIRouter(prefix="/catalog", tags=["Catalog"])
 11 admin_router = APIRouter(prefix="/admin/catalog", tags=["Admin Catalog"])
@@ -1251,13 +1251,13 @@ Heredan de `Exception` (el error genérico de Python) y no añaden nada (`pass`)
 
 ---
 
-### 7.10 Cambios en `src/vimeo_backend/main.py`
+### 7.10 Cambios en `src/mr_miniott_backend/main.py`
 
 Dos imports nuevos (líneas 8-9):
 
 ```python
-8  from vimeo_backend.catalog.router import admin_router as catalog_admin_router
-9  from vimeo_backend.catalog.router import public_router as catalog_public_router
+8  from mr_miniott_backend.catalog.router import admin_router as catalog_admin_router
+9  from mr_miniott_backend.catalog.router import public_router as catalog_public_router
 ```
 
 Y dos líneas justo debajo de `app = FastAPI(...)` (líneas 24-25):
@@ -1288,8 +1288,8 @@ La lógica que toca la base de datos (nombres repetidos sin distinguir mayúscul
 3  import pytest
 4  from fastapi.testclient import TestClient
 5
-6  from vimeo_backend.db.session import get_session
-7  from vimeo_backend.main import app
+6  from mr_miniott_backend.db.session import get_session
+7  from mr_miniott_backend.main import app
 8
 9
 10 @pytest.fixture
@@ -1321,9 +1321,9 @@ La lógica que toca la base de datos (nombres repetidos sin distinguir mayúscul
 3   import pytest
 4   from fastapi.testclient import TestClient
 5
-6   from vimeo_backend.catalog import service
-7   from vimeo_backend.catalog.models import Artist, CatalogItem, Style
-8   from vimeo_backend.catalog.schemas import CatalogKind
+6   from mr_miniott_backend.catalog import service
+7   from mr_miniott_backend.catalog.models import Artist, CatalogItem, Style
+8   from mr_miniott_backend.catalog.schemas import CatalogKind
 9
 10
 11  def raise_error(error: type[Exception]):
@@ -1506,7 +1506,7 @@ uv run pytest
 
 Lo esperado: Ruff sin errores y **14 passed** (3 de antes + 6 tests nuevos + 5 casos del test parametrizado).
 
-Pruebas a mano con la API arrancada (`uv run fastapi dev src/vimeo_backend/main.py`), en http://127.0.0.1:8000/docs:
+Pruebas a mano con la API arrancada (`uv run fastapi dev src/mr_miniott_backend/main.py`), en http://127.0.0.1:8000/docs:
 
 | # | Prueba | Resultado esperado |
 |---|---|---|
@@ -1679,7 +1679,7 @@ La respuesta pública (`/videos`) **no incluye** datos internos como el estado, 
 ### 8.6 Archivos nuevos y modificados
 
 ```
-src/vimeo_backend/
+src/mr_miniott_backend/
 ├─ core/
 │  ├─ config.py            # CAMBIA: opciones de la plataforma y log_level
 │  └─ logging_config.py    # NUEVO: mensajes de la aplicación en la consola
@@ -1708,7 +1708,7 @@ tests/
 
 ---
 
-### 8.7 `src/vimeo_backend/core/config.py` — la configuración (CAMBIA)
+### 8.7 `src/mr_miniott_backend/core/config.py` — la configuración (CAMBIA)
 
 ```python
 1  from functools import lru_cache
@@ -1755,12 +1755,12 @@ Solo se explican las líneas nuevas. El resto está en 5.6 (allí con otros núm
 
 ---
 
-### 8.8 `src/vimeo_backend/core/logging_config.py` — mensajes en la consola (NUEVO)
+### 8.8 `src/mr_miniott_backend/core/logging_config.py` — mensajes en la consola (NUEVO)
 
 ```python
 1  import logging
 2
-3  APP_LOGGER = "vimeo_backend"
+3  APP_LOGGER = "mr_miniott_backend"
 4  LOG_FORMAT = "%(asctime)s %(levelname)s %(name)s: %(message)s"
 5
 6
@@ -1772,13 +1772,13 @@ Solo se explican las líneas nuevas. El resto está en 5.6 (allí con otros núm
 
 Dos ideas antes de leerlo:
 
-- **Logger:** el "altavoz" con el que una parte del código escribe mensajes. Cada archivo crea el suyo con `logging.getLogger(__name__)`, y `__name__` es el nombre del archivo como se importa, por ejemplo `vimeo_backend.videos.router`.
-- **Los loggers forman un árbol por su nombre.** `vimeo_backend.videos.router` cuelga de `vimeo_backend`. Si se configura `vimeo_backend`, todos los archivos de la aplicación heredan esa configuración.
+- **Logger:** el "altavoz" con el que una parte del código escribe mensajes. Cada archivo crea el suyo con `logging.getLogger(__name__)`, y `__name__` es el nombre del archivo como se importa, por ejemplo `mr_miniott_backend.videos.router`.
+- **Los loggers forman un árbol por su nombre.** `mr_miniott_backend.videos.router` cuelga de `mr_miniott_backend`. Si se configura `mr_miniott_backend`, todos los archivos de la aplicación heredan esa configuración.
 
 | Línea | Qué hace y por qué |
 |---|---|
 | 1 | Trae `logging`, la herramienta de mensajes que viene incluida en Python (no hay que instalar nada). |
-| 3 | El nombre del logger "padre" de toda la aplicación. **Tiene que coincidir con el nombre del paquete** (`vimeo_backend`); si no, los mensajes de los archivos no colgarían de él. Un test lo comprueba (8.17). |
+| 3 | El nombre del logger "padre" de toda la aplicación. **Tiene que coincidir con el nombre del paquete** (`mr_miniott_backend`); si no, los mensajes de los archivos no colgarían de él. Un test lo comprueba (8.17). |
 | 4 | El formato de cada mensaje: fecha y hora (`asctime`), importancia (`levelname`), quién lo escribe (`name`) y el texto (`message`). |
 | 7 | Define `configure_logging`, que recibe el nivel (`INFO`, `WARNING`…). |
 | 8 | Comentario de documentación. |
@@ -1788,14 +1788,14 @@ Dos ideas antes de leerlo:
 Un mensaje real se ve así:
 
 ```
-2026-12-16 13:51:02,478 WARNING vimeo_backend.videos.router: Video platform failed: Mux responded 401 to POST /video/v1/uploads (cause: None)
+2026-12-16 13:51:02,478 WARNING mr_miniott_backend.videos.router: Video platform failed: Mux responded 401 to POST /video/v1/uploads (cause: None)
 ```
 
 > `fastapi dev` solo configura sus propios mensajes (los de `uvicorn`), por eso `basicConfig` funciona y los dos tipos de mensaje conviven en la misma consola.
 
 ---
 
-### 8.9 `src/vimeo_backend/videos/models.py` (capa 3, CAMBIA)
+### 8.9 `src/mr_miniott_backend/videos/models.py` (capa 3, CAMBIA)
 
 ```python
 1  from datetime import datetime
@@ -1812,7 +1812,7 @@ Un mensaje real se ve así:
 12 )
 13 from sqlalchemy.orm import Mapped, mapped_column
 14
-15 from vimeo_backend.db.base import Base
+15 from mr_miniott_backend.db.base import Base
 16
 17
 18 class Video(Base):
@@ -1854,7 +1854,7 @@ Solo se explican las líneas que cambian respecto a 7.5. Cada una corresponde a 
 
 ---
 
-### 8.10 `src/vimeo_backend/videos/providers/base.py` — la "forma del enchufe" (NUEVO)
+### 8.10 `src/mr_miniott_backend/videos/providers/base.py` — la "forma del enchufe" (NUEVO)
 
 ```python
 1  from dataclasses import dataclass
@@ -1920,7 +1920,7 @@ Este archivo **no habla con ninguna plataforma**. Solo define el "idioma común"
 
 ---
 
-### 8.11 `src/vimeo_backend/videos/providers/mux.py` — el adaptador de Mux (NUEVO)
+### 8.11 `src/mr_miniott_backend/videos/providers/mux.py` — el adaptador de Mux (NUEVO)
 
 Es el único archivo del proyecto que sabe hablar con Mux. Traduce las 4 operaciones de la "forma del enchufe" (8.10) a peticiones a la API de Mux, y traduce las respuestas de Mux a nuestro idioma común (`VideoStatus`, `PreparedUpload`, `ProviderVideoState`).
 
@@ -1929,7 +1929,7 @@ Es el único archivo del proyecto que sabe hablar con Mux. Traduce las 4 operaci
 2
 3  import httpx
 4
-5  from vimeo_backend.videos.providers.base import (
+5  from mr_miniott_backend.videos.providers.base import (
 6      PreparedUpload,
 7      ProviderVideoState,
 8      VideoProviderError,
@@ -2059,7 +2059,7 @@ Es el único archivo del proyecto que sabe hablar con Mux. Traduce las 4 operaci
 
 ---
 
-### 8.12 `src/vimeo_backend/videos/providers/factory.py` — preparar la plataforma (NUEVO)
+### 8.12 `src/mr_miniott_backend/videos/providers/factory.py` — preparar la plataforma (NUEVO)
 
 ```python
 1  from collections.abc import AsyncGenerator
@@ -2068,9 +2068,9 @@ Es el único archivo del proyecto que sabe hablar con Mux. Traduce las 4 operaci
 4
 5  from fastapi import Depends, Request
 6
-7  from vimeo_backend.core.config import Settings
-8  from vimeo_backend.videos.providers.base import VideoProvider
-9  from vimeo_backend.videos.providers.mux import MuxProvider, create_mux_client
+7  from mr_miniott_backend.core.config import Settings
+8  from mr_miniott_backend.videos.providers.base import VideoProvider
+9  from mr_miniott_backend.videos.providers.mux import MuxProvider, create_mux_client
 10
 11
 12 @asynccontextmanager
@@ -2102,7 +2102,7 @@ Es el único archivo del proyecto que sabe hablar con Mux. Traduce las 4 operaci
 
 ---
 
-### 8.13 `src/vimeo_backend/videos/schemas.py` (capa 2, NUEVO)
+### 8.13 `src/mr_miniott_backend/videos/schemas.py` (capa 2, NUEVO)
 
 ```python
 1  from datetime import datetime
@@ -2213,7 +2213,7 @@ Es el único archivo del proyecto que sabe hablar con Mux. Traduce las 4 operaci
 
 ---
 
-### 8.14 `src/vimeo_backend/videos/service.py` (capa 4, NUEVO)
+### 8.14 `src/mr_miniott_backend/videos/service.py` (capa 4, NUEVO)
 
 Aquí están las reglas de negocio. Como en el catálogo, este archivo no sabe nada de HTTP: lanza sus propios errores y es el router quien los convierte en códigos (404, 409…).
 
@@ -2224,11 +2224,11 @@ Aquí están las reglas de negocio. Como en el catálogo, este archivo no sabe n
 4   from sqlalchemy import select
 5   from sqlalchemy.ext.asyncio import AsyncSession
 6
-7   from vimeo_backend.catalog.schemas import CatalogKind
-8   from vimeo_backend.catalog.service import MODELS
-9   from vimeo_backend.videos.models import Video
-10  from vimeo_backend.videos.providers.base import VideoProvider, VideoProviderError, VideoStatus
-11  from vimeo_backend.videos.schemas import VideoCreateIn, VideoFilters, VideoUpdateIn
+7   from mr_miniott_backend.catalog.schemas import CatalogKind
+8   from mr_miniott_backend.catalog.service import MODELS
+9   from mr_miniott_backend.videos.models import Video
+10  from mr_miniott_backend.videos.providers.base import VideoProvider, VideoProviderError, VideoStatus
+11  from mr_miniott_backend.videos.schemas import VideoCreateIn, VideoFilters, VideoUpdateIn
 12
 13  logger = logging.getLogger(__name__)
 14
@@ -2387,7 +2387,7 @@ Aquí están las reglas de negocio. Como en el catálogo, este archivo no sabe n
 | 4-5 | Trae `select` (para hacer consultas) y el tipo de la sesión. |
 | 7-8 | **Reutiliza** el catálogo: `CatalogKind` (los 4 tipos) y `MODELS` (qué modelo corresponde a cada tipo), del paso 3. |
 | 9-11 | Trae el modelo `Video`, las piezas de la plataforma y los schemas. |
-| 13 | El logger de este archivo (`vimeo_backend.videos.service`). |
+| 13 | El logger de este archivo (`mr_miniott_backend.videos.service`). |
 | 15-20 | Qué columna del vídeo corresponde a cada tipo de catálogo. |
 | 21 | Los estados finales: `ready` y `error`. |
 | 24-35 | Los errores propios del servicio. `CatalogItemMissingError` guarda qué campo falla (`field`), para que el router pueda decir `artist_id does not exist`. |
@@ -2430,7 +2430,7 @@ Aquí están las reglas de negocio. Como en el catálogo, este archivo no sabe n
 
 ---
 
-### 8.15 `src/vimeo_backend/videos/router.py` (capa 1, NUEVO)
+### 8.15 `src/mr_miniott_backend/videos/router.py` (capa 1, NUEVO)
 
 Sigue el mismo patrón que el router del catálogo (7.8): recibe la petición, llama al servicio y convierte cada error del servicio en un código HTTP.
 
@@ -2440,11 +2440,11 @@ Sigue el mismo patrón que el router del catálogo (7.8): recibe la petición, l
 3
 4   from fastapi import APIRouter, HTTPException, Query, status
 5
-6   from vimeo_backend.db.session import SessionDep
-7   from vimeo_backend.videos import service
-8   from vimeo_backend.videos.providers.base import VideoProviderError
-9   from vimeo_backend.videos.providers.factory import VideoProviderDep
-10  from vimeo_backend.videos.schemas import (
+6   from mr_miniott_backend.db.session import SessionDep
+7   from mr_miniott_backend.videos import service
+8   from mr_miniott_backend.videos.providers.base import VideoProviderError
+9   from mr_miniott_backend.videos.providers.factory import VideoProviderDep
+10  from mr_miniott_backend.videos.schemas import (
 11      PublicVideoOut,
 12      VideoCreateIn,
 13      VideoFilters,
@@ -2559,7 +2559,7 @@ Sigue el mismo patrón que el router del catálogo (7.8): recibe la petición, l
 | 7 | Trae el **módulo** del servicio entero. Las llamadas se escriben `service.create_video(...)`, así se ve claramente qué viene de la capa 4. |
 | 8-9 | El error de la plataforma y el atajo para pedir la plataforma. |
 | 10-17 | Los schemas de entrada y de salida. |
-| 19 | El logger de este archivo (`vimeo_backend.videos.router`). |
+| 19 | El logger de este archivo (`mr_miniott_backend.videos.router`). |
 | 21-22 | Dos grupos de rutas: el público (`/videos`) y el de administración (`/admin/videos`). `tags` los agrupa en la documentación de `/docs`. |
 | 24-26 | Los mensajes de error, escritos una sola vez y usados en varias rutas. |
 | 29-31 | `_provider_unavailable`: escribe en la consola el detalle del fallo (el mensaje y su causa; `%r` muestra también el tipo de la causa) como aviso (`WARNING`), y prepara un 502 con un mensaje corto para el navegador. **Devuelve** el error en vez de lanzarlo, para que en cada ruta se lea `raise _provider_unavailable(error)`: así queda claro que la ruta termina ahí. |
@@ -2580,7 +2580,7 @@ Sigue el mismo patrón que el router del catálogo (7.8): recibe la petición, l
 
 ---
 
-### 8.16 Cambios en `src/vimeo_backend/main.py`
+### 8.16 Cambios en `src/mr_miniott_backend/main.py`
 
 ```python
 1  from collections.abc import AsyncGenerator
@@ -2590,14 +2590,14 @@ Sigue el mismo patrón que el router del catálogo (7.8): recibe la petición, l
 5  from sqlalchemy import text
 6  from sqlalchemy.ext.asyncio import async_sessionmaker
 7
-8  from vimeo_backend.catalog.router import admin_router as catalog_admin_router
-9  from vimeo_backend.catalog.router import public_router as catalog_public_router
-10 from vimeo_backend.core.config import get_settings
-11 from vimeo_backend.core.logging_config import configure_logging
-12 from vimeo_backend.db.session import SessionDep, create_engine
-13 from vimeo_backend.videos.providers.factory import open_video_provider
-14 from vimeo_backend.videos.router import admin_router as videos_admin_router
-15 from vimeo_backend.videos.router import public_router as videos_public_router
+8  from mr_miniott_backend.catalog.router import admin_router as catalog_admin_router
+9  from mr_miniott_backend.catalog.router import public_router as catalog_public_router
+10 from mr_miniott_backend.core.config import get_settings
+11 from mr_miniott_backend.core.logging_config import configure_logging
+12 from mr_miniott_backend.db.session import SessionDep, create_engine
+13 from mr_miniott_backend.videos.providers.factory import open_video_provider
+14 from mr_miniott_backend.videos.router import admin_router as videos_admin_router
+15 from mr_miniott_backend.videos.router import public_router as videos_public_router
 16
 17
 18 @asynccontextmanager
@@ -2612,7 +2612,7 @@ Sigue el mismo patrón que el router del catálogo (7.8): recibe la petición, l
 27     await engine.dispose()
 28
 29
-30 app = FastAPI(title="Vimeo Backend", lifespan=lifespan)
+30 app = FastAPI(title="MR MiniOTT Backend", lifespan=lifespan)
 31
 32 app.include_router(catalog_public_router)
 33 app.include_router(catalog_admin_router)
@@ -2677,9 +2677,9 @@ Los 92 salen de sumar estos 80 con los 11 de `test_catalog.py` y el de `test_hea
 3  import pytest
 4  from fastapi.testclient import TestClient
 5
-6  from vimeo_backend.db.session import get_session
-7  from vimeo_backend.main import app
-8  from vimeo_backend.videos.providers.factory import get_video_provider
+6  from mr_miniott_backend.db.session import get_session
+7  from mr_miniott_backend.main import app
+8  from mr_miniott_backend.videos.providers.factory import get_video_provider
 9
 10
 11 @pytest.fixture
@@ -2709,7 +2709,7 @@ Los 92 salen de sumar estos 80 con los 11 de `test_catalog.py` y el de `test_hea
 1  import pytest
 2  from pydantic import ValidationError
 3
-4  from vimeo_backend.core.config import Settings
+4  from mr_miniott_backend.core.config import Settings
 5
 6
 7  def test_async_database_url_uses_asyncpg_driver() -> None:
@@ -2762,7 +2762,7 @@ Los 92 salen de sumar estos 80 con los 11 de `test_catalog.py` y el de `test_hea
 2
 3  import pytest
 4
-5  from vimeo_backend.core import logging_config
+5  from mr_miniott_backend.core import logging_config
 6
 7
 8  def test_configure_logging_sets_format_and_app_level(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -2790,16 +2790,16 @@ Los 92 salen de sumar estos 80 con los 11 de `test_catalog.py` y el de `test_hea
 | 14 | Llama a la función que se prueba, con el nivel `DEBUG`. |
 | 16 | Comprueba que `basicConfig` se llamó una sola vez y solo con el formato. |
 | 17 | Comprueba que el logger de la aplicación recibió el nivel `DEBUG`. |
-| 18 | `logging_config.__name__` es el nombre con el que se importa el archivo: `vimeo_backend.core.logging_config`. Comprueba que empieza por `APP_LOGGER` más un punto. Si algún día se cambia el nombre del paquete y no el de `APP_LOGGER`, los mensajes de los archivos dejarían de colgar de él (ver 8.8) y este test avisaría. |
+| 18 | `logging_config.__name__` es el nombre con el que se importa el archivo: `mr_miniott_backend.core.logging_config`. Comprueba que empieza por `APP_LOGGER` más un punto. Si algún día se cambia el nombre del paquete y no el de `APP_LOGGER`, los mensajes de los archivos dejarían de colgar de él (ver 8.8) y este test avisaría. |
 
 #### `tests/test_video_provider_factory.py` (NUEVO)
 
 ```python
 1  import pytest
 2
-3  from vimeo_backend.core.config import Settings
-4  from vimeo_backend.videos.providers.factory import open_video_provider
-5  from vimeo_backend.videos.providers.mux import MuxProvider
+3  from mr_miniott_backend.core.config import Settings
+4  from mr_miniott_backend.videos.providers.factory import open_video_provider
+5  from mr_miniott_backend.videos.providers.mux import MuxProvider
 6
 7  pytestmark = pytest.mark.anyio
 8
@@ -2845,8 +2845,8 @@ Los 92 salen de sumar estos 80 con los 11 de `test_catalog.py` y el de `test_hea
 3   import httpx
 4   import pytest
 5
-6   from vimeo_backend.videos.providers.base import ProviderVideoState, VideoProviderError, VideoStatus
-7   from vimeo_backend.videos.providers.mux import MuxProvider
+6   from mr_miniott_backend.videos.providers.base import ProviderVideoState, VideoProviderError, VideoStatus
+7   from mr_miniott_backend.videos.providers.mux import MuxProvider
 8
 9   pytestmark = pytest.mark.anyio
 10
@@ -3033,11 +3033,11 @@ Cada test prepara un diccionario con las respuestas que daría Mux: la clave es 
 3   import pytest
 4   from sqlalchemy import Select
 5
-6   from vimeo_backend.catalog.models import Artist, Branding, ClassType, Style
-7   from vimeo_backend.videos import service
-8   from vimeo_backend.videos.models import Video
-9   from vimeo_backend.videos.providers.base import PreparedUpload, ProviderVideoState, VideoProviderError, VideoStatus
-10  from vimeo_backend.videos.schemas import VideoCreateIn, VideoFilters, VideoUpdateIn
+6   from mr_miniott_backend.catalog.models import Artist, Branding, ClassType, Style
+7   from mr_miniott_backend.videos import service
+8   from mr_miniott_backend.videos.models import Video
+9   from mr_miniott_backend.videos.providers.base import PreparedUpload, ProviderVideoState, VideoProviderError, VideoStatus
+10  from mr_miniott_backend.videos.schemas import VideoCreateIn, VideoFilters, VideoUpdateIn
 11
 12  pytestmark = pytest.mark.anyio
 13
@@ -3251,7 +3251,7 @@ Cada test prepara un diccionario con las respuestas que daría Mux: la clave es 
 221     assert session.commits == 0
 222     assert caplog.record_tuples == [
 223         (
-224             "vimeo_backend.videos.service",
+224             "mr_miniott_backend.videos.service",
 225             logging.WARNING,
 226             "Could not sync video 7: Mux responded 500 to GET /video/v1/uploads/up1 (cause: None)",
 227         )
@@ -3461,10 +3461,10 @@ Sigue la misma idea que `test_catalog.py` (ver 7.11): el servicio se sustituye p
 5   import pytest
 6   from fastapi.testclient import TestClient
 7
-8   from vimeo_backend.videos import service
-9   from vimeo_backend.videos.models import Video
-10  from vimeo_backend.videos.providers.base import VideoProviderError
-11  from vimeo_backend.videos.schemas import VideoCreateIn, VideoFilters, VideoUpdateIn
+8   from mr_miniott_backend.videos import service
+9   from mr_miniott_backend.videos.models import Video
+10  from mr_miniott_backend.videos.providers.base import VideoProviderError
+11  from mr_miniott_backend.videos.schemas import VideoCreateIn, VideoFilters, VideoUpdateIn
 12
 13  NOW = datetime(2026, 12, 10, 12, 0, tzinfo=UTC)
 14  VIDEO_PAYLOAD = {
@@ -3776,7 +3776,7 @@ Sigue la misma idea que `test_catalog.py` (ver 7.11): el servicio se sustituye p
 320     assert response.status_code == 502
 321     assert caplog.record_tuples == [
 322         (
-323             "vimeo_backend.videos.router",
+323             "mr_miniott_backend.videos.router",
 324             logging.WARNING,
 325             "Video platform failed: Mux responded 404 to PATCH /video/v1/assets/as1 (cause: None)",
 326         )
@@ -3838,7 +3838,7 @@ Lo esperado: Ruff sin errores y **92 passed** (los 14 de antes + 78 nuevos, ver 
 
 ```powershell
 $env:MUX_TEST_MODE="true"
-uv run fastapi dev src/vimeo_backend/main.py
+uv run fastapi dev src/mr_miniott_backend/main.py
 ```
 
 Con la API arrancada, en **otra** terminal:
@@ -3879,7 +3879,7 @@ curl.exe -X PATCH http://127.0.0.1:8000/admin/videos/ID -H "Content-Type: applic
 
 ```powershell
 $env:MUX_TOKEN_SECRET="wrong"
-uv run fastapi dev src/vimeo_backend/main.py
+uv run fastapi dev src/mr_miniott_backend/main.py
 ```
 
 Repite el comando 2. Lo esperado:
@@ -3888,7 +3888,7 @@ Repite el comando 2. Lo esperado:
 - En la consola de la API aparece una línea como esta:
 
 ```
-2026-12-16 13:51:02,478 WARNING vimeo_backend.videos.router: Video platform failed: Mux responded 401 to POST /video/v1/uploads (cause: None)
+2026-12-16 13:51:02,478 WARNING mr_miniott_backend.videos.router: Video platform failed: Mux responded 401 to POST /video/v1/uploads (cause: None)
 ```
 
 `401` significa que Mux no aceptó las claves. Al terminar, para la API y quita las dos variables de la terminal:
@@ -4060,7 +4060,7 @@ ADMIN_REQUIRE_MFA=true
 ### 9.5 Archivos nuevos y modificados
 
 ```
-src/vimeo_backend/
+src/mr_miniott_backend/
 ├─ auth/                   # NUEVO: el "portero"
 │  ├─ schemas.py           #   la ficha del administrador (capa 2)
 │  ├─ service.py           #   la comprobación del token (capa 4)
@@ -4088,7 +4088,7 @@ No hay `auth/models.py` (capa 3): los usuarios los guarda Supabase en su propia 
 
 ---
 
-### 9.6 `src/vimeo_backend/core/config.py` — la configuración (CAMBIA)
+### 9.6 `src/mr_miniott_backend/core/config.py` — la configuración (CAMBIA)
 
 ```python
 1  from functools import lru_cache
@@ -4152,7 +4152,7 @@ Solo se explican las líneas nuevas. El resto está en 5.6 y 8.7.
 
 ---
 
-### 9.7 `src/vimeo_backend/auth/schemas.py` — la ficha del administrador (NUEVO)
+### 9.7 `src/mr_miniott_backend/auth/schemas.py` — la ficha del administrador (NUEVO)
 
 ```python
 1 from uuid import UUID
@@ -4173,7 +4173,7 @@ Solo se explican las líneas nuevas. El resto está en 5.6 y 8.7.
 
 ---
 
-### 9.8 `src/vimeo_backend/auth/service.py` — la comprobación del token (NUEVO)
+### 9.8 `src/mr_miniott_backend/auth/service.py` — la comprobación del token (NUEVO)
 
 Es la capa 4: la lógica. No sabe nada de HTTP; solo dice si el token es bueno y, si no, **qué** le pasa.
 
@@ -4182,8 +4182,8 @@ Es la capa 4: la lógica. No sabe nada de HTTP; solo dice si el token es bueno y
 2  from jwt import PyJWKClient
 3  from jwt.exceptions import InvalidTokenError, PyJWKClientConnectionError, PyJWKClientError, PyJWKSetError
 4
-5  from vimeo_backend.auth.schemas import AdminOut
-6  from vimeo_backend.core.config import Settings
+5  from mr_miniott_backend.auth.schemas import AdminOut
+6  from mr_miniott_backend.core.config import Settings
 7
 8  SUPABASE_AUDIENCE = "authenticated"
 9  ALLOWED_ALGORITHMS = ["ES256"]
@@ -4256,7 +4256,7 @@ Es la capa 4: la lógica. No sabe nada de HTTP; solo dice si el token es bueno y
 
 ---
 
-### 9.9 `src/vimeo_backend/auth/dependencies.py` — "solo el administrador" (NUEVO)
+### 9.9 `src/mr_miniott_backend/auth/dependencies.py` — "solo el administrador" (NUEVO)
 
 Es lo que usan las rutas. Traduce los errores del servicio a respuestas HTTP, como hace el router de vídeos con los errores de la plataforma.
 
@@ -4268,9 +4268,9 @@ Es lo que usan las rutas. Traduce los errores del servicio a respuestas HTTP, co
 5  from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 6  from jwt import PyJWKClient
 7
-8  from vimeo_backend.auth import service
-9  from vimeo_backend.auth.schemas import AdminOut
-10 from vimeo_backend.core.config import Settings, get_settings
+8  from mr_miniott_backend.auth import service
+9  from mr_miniott_backend.auth.schemas import AdminOut
+10 from mr_miniott_backend.core.config import Settings, get_settings
 11
 12 logger = logging.getLogger(__name__)
 13
@@ -4325,13 +4325,13 @@ Es lo que usan las rutas. Traduce los errores del servicio a respuestas HTTP, co
 
 ---
 
-### 9.10 `src/vimeo_backend/auth/router.py` — `GET /admin/me` (NUEVO)
+### 9.10 `src/mr_miniott_backend/auth/router.py` — `GET /admin/me` (NUEVO)
 
 ```python
 1  from fastapi import APIRouter
 2
-3  from vimeo_backend.auth.dependencies import AdminDep
-4  from vimeo_backend.auth.schemas import AdminOut
+3  from mr_miniott_backend.auth.dependencies import AdminDep
+4  from mr_miniott_backend.auth.schemas import AdminOut
 5
 6  router = APIRouter(prefix="/admin", tags=["Admin Auth"])
 7
@@ -4350,7 +4350,7 @@ Es lo que usan las rutas. Traduce los errores del servicio a respuestas HTTP, co
 
 ---
 
-### 9.11 Cambios en `src/vimeo_backend/main.py`
+### 9.11 Cambios en `src/mr_miniott_backend/main.py`
 
 ```python
 1  from collections.abc import AsyncGenerator
@@ -4360,16 +4360,16 @@ Es lo que usan las rutas. Traduce los errores del servicio a respuestas HTTP, co
 5  from sqlalchemy import text
 6  from sqlalchemy.ext.asyncio import async_sessionmaker
 7
-8  from vimeo_backend.auth.dependencies import create_jwks_client
-9  from vimeo_backend.auth.router import router as auth_router
-10 from vimeo_backend.catalog.router import admin_router as catalog_admin_router
-11 from vimeo_backend.catalog.router import public_router as catalog_public_router
-12 from vimeo_backend.core.config import get_settings
-13 from vimeo_backend.core.logging_config import configure_logging
-14 from vimeo_backend.db.session import SessionDep, create_engine
-15 from vimeo_backend.videos.providers.factory import open_video_provider
-16 from vimeo_backend.videos.router import admin_router as videos_admin_router
-17 from vimeo_backend.videos.router import public_router as videos_public_router
+8  from mr_miniott_backend.auth.dependencies import create_jwks_client
+9  from mr_miniott_backend.auth.router import router as auth_router
+10 from mr_miniott_backend.catalog.router import admin_router as catalog_admin_router
+11 from mr_miniott_backend.catalog.router import public_router as catalog_public_router
+12 from mr_miniott_backend.core.config import get_settings
+13 from mr_miniott_backend.core.logging_config import configure_logging
+14 from mr_miniott_backend.db.session import SessionDep, create_engine
+15 from mr_miniott_backend.videos.providers.factory import open_video_provider
+16 from mr_miniott_backend.videos.router import admin_router as videos_admin_router
+17 from mr_miniott_backend.videos.router import public_router as videos_public_router
 18
 19
 20 @asynccontextmanager
@@ -4385,7 +4385,7 @@ Es lo que usan las rutas. Traduce los errores del servicio a respuestas HTTP, co
 30     await engine.dispose()
 31
 32
-33 app = FastAPI(title="Vimeo Backend", lifespan=lifespan)
+33 app = FastAPI(title="MR MiniOTT Backend", lifespan=lifespan)
 34
 35 app.include_router(auth_router)
 36 app.include_router(catalog_public_router)
@@ -4423,7 +4423,7 @@ En `catalog/router.py` y `videos/router.py` cambian las mismas tres cosas:
 ```python
 from fastapi import APIRouter, Depends, HTTPException, status
 
-from vimeo_backend.auth.dependencies import require_admin
+from mr_miniott_backend.auth.dependencies import require_admin
 
 admin_router = APIRouter(prefix="/admin/catalog", tags=["Admin Catalog"], dependencies=[Depends(require_admin)])
 ```
@@ -4431,7 +4431,7 @@ admin_router = APIRouter(prefix="/admin/catalog", tags=["Admin Catalog"], depend
 ```python
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
-from vimeo_backend.auth.dependencies import require_admin
+from mr_miniott_backend.auth.dependencies import require_admin
 
 admin_router = APIRouter(prefix="/admin/videos", tags=["Admin Videos"], dependencies=[Depends(require_admin)])
 ```
@@ -4486,12 +4486,12 @@ En total hay **140 tests**: los 92 del paso 5 más **48 nuevos** (37 en `test_au
 4  import pytest
 5  from fastapi.testclient import TestClient
 6
-7  from vimeo_backend.auth.dependencies import require_admin
-8  from vimeo_backend.auth.schemas import AdminOut
-9  from vimeo_backend.core.config import Settings
-10 from vimeo_backend.db.session import get_session
-11 from vimeo_backend.main import app
-12 from vimeo_backend.videos.providers.factory import get_video_provider
+7  from mr_miniott_backend.auth.dependencies import require_admin
+8  from mr_miniott_backend.auth.schemas import AdminOut
+9  from mr_miniott_backend.core.config import Settings
+10 from mr_miniott_backend.db.session import get_session
+11 from mr_miniott_backend.main import app
+12 from mr_miniott_backend.videos.providers.factory import get_video_provider
 13
 14 TEST_SETTINGS = {
 15     "database_url": "postgresql://user:pass@host:5432/db",
@@ -4545,7 +4545,7 @@ En total hay **140 tests**: los 92 del paso 5 más **48 nuevos** (37 en `test_au
 4  import pytest
 5  from pydantic import ValidationError
 6
-7  from vimeo_backend.core.config import Settings
+7  from mr_miniott_backend.core.config import Settings
 8
 9  MakeSettings = Callable[..., Settings]
 10
@@ -4659,9 +4659,9 @@ En total hay **140 tests**: los 92 del paso 5 más **48 nuevos** (37 en `test_au
 2
 3  import pytest
 4
-5  from vimeo_backend.core.config import Settings
-6  from vimeo_backend.videos.providers.factory import open_video_provider
-7  from vimeo_backend.videos.providers.mux import MuxProvider
+5  from mr_miniott_backend.core.config import Settings
+6  from mr_miniott_backend.videos.providers.factory import open_video_provider
+7  from mr_miniott_backend.videos.providers.mux import MuxProvider
 8
 9  pytestmark = pytest.mark.anyio
 10
@@ -4704,9 +4704,9 @@ Comprueba lo mismo que en 8.17. Solo cambia que usa `make_settings` (líneas 14-
 10  from jwt.algorithms import ECAlgorithm
 11  from jwt.exceptions import PyJWKClientConnectionError
 12
-13  from vimeo_backend.auth.dependencies import create_jwks_client, get_jwks_client, require_admin
-14  from vimeo_backend.core.config import Settings, get_settings
-15  from vimeo_backend.main import app
+13  from mr_miniott_backend.auth.dependencies import create_jwks_client, get_jwks_client, require_admin
+14  from mr_miniott_backend.core.config import Settings, get_settings
+15  from mr_miniott_backend.main import app
 16
 17  MakeSettings = Callable[..., Settings]
 18
@@ -5111,7 +5111,7 @@ Lo que pasa, paso a paso:
 
 | Situación | Antes del paso 6 | Ahora |
 |---|---|---|
-| Dónde funciona la API | Solo en el ordenador (`http://127.0.0.1:8000`) | En internet: `https://vimeo-backend-production.up.railway.app` |
+| Dónde funciona la API | Solo en el ordenador (`http://127.0.0.1:8000`) | En internet: `https://mr-miniott-backend-production.up.railway.app` |
 | Un vídeo termina de procesarse | Sigue en `uploading` hasta que el administrador abre su lista o refresca | Pasa a `ready` solo, en segundos |
 | Alguien borra el vídeo en el panel de Mux | Sigue en `ready` y sale al público, pero no se puede reproducir | Pasa a `error` solo y deja de salir al público |
 | Se sube código con un error a `master` | Railway lo publicaría y la API dejaría de funcionar | GitHub pasa los tests, salen en rojo y Railway **no publica** |
@@ -5131,9 +5131,9 @@ Todo se configura en el panel de Railway. No hay ningún archivo de Railway en e
 
 En el proyecto **backendMRdigital** de Railway:
 
-1. **+ Add → GitHub Repository** → elegir `diegomompo7/vimeo-backend`.
+1. **+ Add → GitHub Repository** → elegir `diegomompo7/mr_miniott_backend`.
    - Si el repositorio no aparece, la app de Railway en GitHub no tiene acceso a él. Se le da en GitHub: **Settings → Applications → Railway → Configure**.
-2. El servicio se llama `vimeo-backend`. Railway intenta desplegarlo enseguida y **falla**. Es normal: aún no tiene variables, y la configuración se valida al arrancar (ver 5.6).
+2. El servicio se llama `mr-miniott-backend`. Railway intenta desplegarlo enseguida y **falla**. Es normal: aún no tiene variables, y la configuración se valida al arrancar (ver 5.6).
 3. El servicio de prueba `postgres` del paso 1 (ver 4.5) se **borró** al final, cuando el nuevo pasó todas las pruebas.
 
 #### 10.2.2 Ajustes (pestaña Settings del servicio)
@@ -5141,19 +5141,19 @@ En el proyecto **backendMRdigital** de Railway:
 | Ajuste | Valor | Por qué | Qué pasaría si no |
 |---|---|---|---|
 | Región | **EU West Metal** (Ámsterdam) | Está cerca de Supabase, que está en Irlanda (`eu-west-1`). Cada consulta a la base de datos recorre menos distancia. | Funcionaría igual, pero cada consulta tardaría más (por ejemplo, desde Estados Unidos). |
-| Custom Start Command | `fastapi run src/vimeo_backend/main.py` | Railway propone `uvicorn main:app`, que busca `main.py` en la raíz y no lo encuentra, porque el nuestro está en `src/vimeo_backend/`. `fastapi run` escucha en `0.0.0.0` y lee el puerto de la variable `PORT`, que pone Railway. | La app no arrancaría: "no se encuentra `main`". |
+| Custom Start Command | `fastapi run src/mr_miniott_backend/main.py` | Railway propone `uvicorn main:app`, que busca `main.py` en la raíz y no lo encuentra, porque el nuestro está en `src/mr_miniott_backend/`. `fastapi run` escucha en `0.0.0.0` y lee el puerto de la variable `PORT`, que pone Railway. | La app no arrancaría: "no se encuentra `main`". |
 | Healthcheck Path | `/health` | Railway llama a esa ruta después de desplegar y solo da por bueno el despliegue si responde 2xx. `/health` no toca la base de datos (ver 5.8), así que solo dice "la app está viva". | Railway daría por bueno un despliegue que arranca y se cae enseguida, y dejaría de atender con la versión anterior. |
 | Rama | `master` | Cada vez que algo entra en `master` (al fusionar una PR), Railway despliega solo. | Habría que desplegar a mano. |
 | Wait for CI | **Activado** | Railway espera a que GitHub termine el CI y solo despliega si sale verde (ver 10.15). | Un error que se colara en `master` llegaría a producción. |
 
-**Dirección pública:** **Settings → Networking → Public Networking → Generate Domain**. Railway dio `https://vimeo-backend-production.up.railway.app`.
+**Dirección pública:** **Settings → Networking → Public Networking → Generate Domain**. Railway dio `https://mr-miniott-backend-production.up.railway.app`.
 
 **Python 3.15.** Railway prepara el proyecto con **Railpack**, que detecta uv por `pyproject.toml` y `uv.lock` y respeta `.python-version`. Su documentación no nombraba la versión 3.15. En el primer despliegue se comprobó que sí la tiene: el log muestra `/mise/installs/python/3.15.2`.
 
 En el log de arranque también se ve que el comando funciona:
 
 ```
- 🐍 Using import string: vimeo_backend.main:app
+ 🐍 Using import string: mr_miniott_backend.main:app
  🌐 Server started at http://0.0.0.0:8080
 ```
 
@@ -5187,7 +5187,7 @@ Son las mismas que el `.env` local (ver `.env.example`), con algunos valores dis
 >   Input should be 'DEBUG', 'INFO', 'WARNING' or 'ERROR' [type=literal_error]
 > ```
 >
-> `LOG_LEVEL` solo admite esas cuatro palabras, en mayúsculas ([config.py:13](../src/vimeo_backend/core/config.py#L13)). El error **no muestra el valor** porque lo ocultamos a propósito (`hide_input_in_errors`, ver 9.6), así que hay que revisar a ojo si lleva comillas, minúsculas o un espacio. Con `INFO` arrancó.
+> `LOG_LEVEL` solo admite esas cuatro palabras, en mayúsculas ([config.py:13](../src/mr_miniott_backend/core/config.py#L13)). El error **no muestra el valor** porque lo ocultamos a propósito (`hide_input_in_errors`, ver 9.6), así que hay que revisar a ojo si lleva comillas, minúsculas o un espacio. Con `INFO` arrancó.
 >
 > Con `DATABASE_URL` es peor: una comilla de más **no** da error al arrancar (es un texto libre), sino al conectar. Por eso se prueba siempre `GET /health/db`.
 
@@ -5195,7 +5195,7 @@ Son las mismas que el `.env` local (ver `.env.example`), con algunos valores dis
 
 | Llamada (navegador o Postman) | Lo esperado | Qué demuestra |
 |---|---|---|
-| `GET https://vimeo-backend-production.up.railway.app/health` | 200 `{"status":"ok"}` | La app arranca |
+| `GET https://mr-miniott-backend-production.up.railway.app/health` | 200 `{"status":"ok"}` | La app arranca |
 | `GET .../health/db` | 200 `{"status":"ok"}` | Railway llega a Supabase por el pooler |
 | `GET .../videos` | 200 con la lista pública | La app lee la base de datos |
 | `GET .../admin/me` **sin token** | 401 `{"detail":"Not authenticated"}` | El candado funciona también en internet |
@@ -5221,7 +5221,7 @@ En Railway, **Deploy Logs** muestra lo que escribe la app. Cada línea sale como
 | Lo que se ve en Railway | ¿Es un error? |
 |---|---|
 | `INFO: Waiting for application startup.` con `level: error` | No: es el arranque normal |
-| `WARNING vimeo_backend.videos.router: Mux webhook received but MUX_WEBHOOK_SECRET is not set` con `level: error` | Es un aviso nuestro (ver 10.11), no un fallo de la app |
+| `WARNING mr_miniott_backend.videos.router: Mux webhook received but MUX_WEBHOOK_SECRET is not set` con `level: error` | Es un aviso nuestro (ver 10.11), no un fallo de la app |
 | Un `Traceback`, o `ERROR` dentro de `message` | **Sí**: esto es un error de verdad |
 
 > Se podría arreglar haciendo que la app escriba sus logs en JSON (Railway lee entonces el nivel de cada línea). Se decidió **no hacerlo**: obligaría a cambiar `core/logging_config.py` (y la plantilla) solo por el color en Railway.
@@ -5266,7 +5266,7 @@ Lo que la documentación **no** decía es si apagarla afecta al login. Por eso s
 Un **webhook** es una dirección de nuestro backend a la que Mux envía un mensaje cada vez que pasa algo. La nuestra es:
 
 ```
-POST https://vimeo-backend-production.up.railway.app/webhooks/mux
+POST https://mr-miniott-backend-production.up.railway.app/webhooks/mux
 ```
 
 #### 10.5.1 Qué dice la documentación de Mux
@@ -5315,7 +5315,7 @@ Nuestro backend hace el mismo cálculo con su copia del secreto y compara:
 
 #### 10.5.3 El aviso es solo un "timbre"
 
-Como los avisos pueden llegar repetidos o desordenados, el backend **no usa el estado que trae el aviso**. Solo mira **de qué vídeo** habla y, después, **pregunta a Mux** su estado real con la misma función del paso 5 (`_sync_with_provider`, [service.py:162](../src/vimeo_backend/videos/service.py#L162)).
+Como los avisos pueden llegar repetidos o desordenados, el backend **no usa el estado que trae el aviso**. Solo mira **de qué vídeo** habla y, después, **pregunta a Mux** su estado real con la misma función del paso 5 (`_sync_with_provider`, [service.py:162](../src/mr_miniott_backend/videos/service.py#L162)).
 
 Es como un timbre: no importa cuántas veces suene ni en qué orden. Cada vez que suena, se abre la puerta y se mira quién hay.
 
@@ -5367,12 +5367,12 @@ Un aviso real tiene más campos (fechas, entorno, etc.). Este es un resumen con 
 
 | Archivo | Cambio | Qué hace |
 |---|---|---|
-| `src/vimeo_backend/core/config.py` | CAMBIA (L5 y L19) | Nueva variable `MUX_WEBHOOK_SECRET` |
-| `src/vimeo_backend/videos/providers/mux_webhook.py` | **NUEVO** | Comprobar la firma (con un error con nombre propio si falla) y sacar los ids del aviso |
-| `src/vimeo_backend/videos/providers/mux.py` | CAMBIA (L49-51) | Si el asset ya no existe en Mux, el estado es `error` |
-| `src/vimeo_backend/videos/service.py` | CAMBIA (L4 y L66-85) | Nueva función `sync_from_webhook` |
-| `src/vimeo_backend/videos/router.py` | CAMBIA (L1, L5, L8, L11, L27, L32-33 y L124-152) | Nueva ruta `POST /webhooks/mux` |
-| `src/vimeo_backend/main.py` | CAMBIA (L18 y L41) | Registra la ruta nueva |
+| `src/mr_miniott_backend/core/config.py` | CAMBIA (L5 y L19) | Nueva variable `MUX_WEBHOOK_SECRET` |
+| `src/mr_miniott_backend/videos/providers/mux_webhook.py` | **NUEVO** | Comprobar la firma (con un error con nombre propio si falla) y sacar los ids del aviso |
+| `src/mr_miniott_backend/videos/providers/mux.py` | CAMBIA (L49-51) | Si el asset ya no existe en Mux, el estado es `error` |
+| `src/mr_miniott_backend/videos/service.py` | CAMBIA (L4 y L66-85) | Nueva función `sync_from_webhook` |
+| `src/mr_miniott_backend/videos/router.py` | CAMBIA (L1, L5, L8, L11, L27, L32-33 y L124-152) | Nueva ruta `POST /webhooks/mux` |
+| `src/mr_miniott_backend/main.py` | CAMBIA (L18 y L41) | Registra la ruta nueva |
 | `.env.example` | CAMBIA (L12-13) | Documenta `MUX_WEBHOOK_SECRET` |
 | `.gitignore` | CAMBIA (L12-13) | Deja subir `.vscode/tasks.json` |
 | `.vscode/tasks.json` | **NUEVO en git** | La tarea de VS Code (Ruff + tests) |
@@ -5386,9 +5386,9 @@ No hay cambios en la base de datos: el webhook usa las columnas que ya existían
 
 ---
 
-### 10.7 `src/vimeo_backend/core/config.py` — el secreto del webhook (CAMBIA)
+### 10.7 `src/mr_miniott_backend/core/config.py` — el secreto del webhook (CAMBIA)
 
-Archivo `src/vimeo_backend/core/config.py`, líneas 5 y 9-23:
+Archivo `src/mr_miniott_backend/core/config.py`, líneas 5 y 9-23:
 
 ```python
 5 from pydantic import Field, SecretStr
@@ -5431,11 +5431,11 @@ Ejemplo:
 
 ---
 
-### 10.8 `src/vimeo_backend/videos/providers/mux_webhook.py` — firma y eventos (NUEVO)
+### 10.8 `src/mr_miniott_backend/videos/providers/mux_webhook.py` — firma y eventos (NUEVO)
 
 Va en la carpeta `providers/` porque es **específico de Mux**: la cabecera `Mux-Signature` y los nombres de los eventos son de Mux. El día que llegue Vimeo, tendrá su propio archivo con su forma de firmar.
 
-Archivo `src/vimeo_backend/videos/providers/mux_webhook.py`, completo:
+Archivo `src/mr_miniott_backend/videos/providers/mux_webhook.py`, completo:
 
 ```python
 1  import hashlib
@@ -5589,9 +5589,9 @@ Ejemplos (los mismos que comprueban los tests de 10.16):
 
 ---
 
-### 10.9 `src/vimeo_backend/videos/providers/mux.py` — asset borrado (CAMBIA)
+### 10.9 `src/mr_miniott_backend/videos/providers/mux.py` — asset borrado (CAMBIA)
 
-Archivo `src/vimeo_backend/videos/providers/mux.py`, líneas 38-52 (`get_state`, explicado en 8.11):
+Archivo `src/mr_miniott_backend/videos/providers/mux.py`, líneas 38-52 (`get_state`, explicado en 8.11):
 
 ```python
 38     async def get_state(self, upload_id: str | None, video_id: str | None) -> ProviderVideoState:
@@ -5629,9 +5629,9 @@ Antes, la línea 49 era `asset = await self._request("GET", f"/video/v1/assets/{
 
 ---
 
-### 10.10 `src/vimeo_backend/videos/service.py` — `sync_from_webhook` (CAMBIA)
+### 10.10 `src/mr_miniott_backend/videos/service.py` — `sync_from_webhook` (CAMBIA)
 
-Archivo `src/vimeo_backend/videos/service.py`, línea 4 y líneas 66-85:
+Archivo `src/mr_miniott_backend/videos/service.py`, línea 4 y líneas 66-85:
 
 ```python
 4 from sqlalchemy import or_, select
@@ -5686,9 +5686,9 @@ Ejemplo con el vídeo 7:
 
 ---
 
-### 10.11 `src/vimeo_backend/videos/router.py` — la ruta `POST /webhooks/mux` (CAMBIA)
+### 10.11 `src/mr_miniott_backend/videos/router.py` — la ruta `POST /webhooks/mux` (CAMBIA)
 
-Archivo `src/vimeo_backend/videos/router.py`, líneas 1-12:
+Archivo `src/mr_miniott_backend/videos/router.py`, líneas 1-12:
 
 ```python
 1  import json
@@ -5697,12 +5697,12 @@ Archivo `src/vimeo_backend/videos/router.py`, líneas 1-12:
 4
 5  from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 6
-7  from vimeo_backend.auth.dependencies import require_admin
-8  from vimeo_backend.core.config import Settings, get_settings
-9  from vimeo_backend.db.session import SessionDep
-10 from vimeo_backend.videos import service
-11 from vimeo_backend.videos.providers import mux_webhook
-12 from vimeo_backend.videos.providers.base import VideoProviderError
+7  from mr_miniott_backend.auth.dependencies import require_admin
+8  from mr_miniott_backend.core.config import Settings, get_settings
+9  from mr_miniott_backend.db.session import SessionDep
+10 from mr_miniott_backend.videos import service
+11 from mr_miniott_backend.videos.providers import mux_webhook
+12 from mr_miniott_backend.videos.providers.base import VideoProviderError
 ```
 
 | Línea | Qué hace | Por qué |
@@ -5712,7 +5712,7 @@ Archivo `src/vimeo_backend/videos/router.py`, líneas 1-12:
 | 8 | Nuevo: `Settings` y `get_settings`, para leer el secreto. | |
 | 11 | Nuevo: el módulo `mux_webhook` de 10.8. | |
 
-Archivo `src/vimeo_backend/videos/router.py`, líneas 25-33:
+Archivo `src/mr_miniott_backend/videos/router.py`, líneas 25-33:
 
 ```python
 25 public_router = APIRouter(prefix="/videos", tags=["Videos"])
@@ -5731,7 +5731,7 @@ Archivo `src/vimeo_backend/videos/router.py`, líneas 25-33:
 | 27 | Un grupo de rutas nuevo con el prefijo `/webhooks` y su propia etiqueta en `/docs`. **Sin** `require_admin`. | Mux no tiene el token del administrador: su "identificación" es la firma. Si estuviera en `admin_router`, todas las llamadas de Mux recibirían 401. |
 | 32-33 | Los dos mensajes nuevos de error. | Están en constantes, como los demás, para que los tests comparen exactamente el mismo texto. |
 
-Archivo `src/vimeo_backend/videos/router.py`, líneas 124-152:
+Archivo `src/mr_miniott_backend/videos/router.py`, líneas 124-152:
 
 ```python
 124 @webhook_router.post("/mux", status_code=status.HTTP_204_NO_CONTENT)
@@ -5797,15 +5797,15 @@ Recorrido con el aviso `video.asset.ready` del vídeo 7 (Railway con secreto):
 
 ---
 
-### 10.12 `src/vimeo_backend/main.py` — registrar la ruta (CAMBIA)
+### 10.12 `src/mr_miniott_backend/main.py` — registrar la ruta (CAMBIA)
 
-Archivo `src/vimeo_backend/main.py`, líneas 15-18 y 36-41:
+Archivo `src/mr_miniott_backend/main.py`, líneas 15-18 y 36-41:
 
 ```python
-15 from vimeo_backend.videos.providers.factory import open_video_provider
-16 from vimeo_backend.videos.router import admin_router as videos_admin_router
-17 from vimeo_backend.videos.router import public_router as videos_public_router
-18 from vimeo_backend.videos.router import webhook_router as videos_webhook_router
+15 from mr_miniott_backend.videos.providers.factory import open_video_provider
+16 from mr_miniott_backend.videos.router import admin_router as videos_admin_router
+17 from mr_miniott_backend.videos.router import public_router as videos_public_router
+18 from mr_miniott_backend.videos.router import webhook_router as videos_webhook_router
 ```
 
 ```python
@@ -5966,7 +5966,7 @@ Archivo `.github/workflows/ci.yml`, completo. La ruta tiene que ser exactamente 
 
 #### "Wait for CI" en Railway
 
-En **Settings** del servicio `vimeo-backend` se activó **Wait for CI**. Desde entonces, al llegar un commit a `master`:
+En **Settings** del servicio `mr-miniott-backend` se activó **Wait for CI**. Desde entonces, al llegar un commit a `master`:
 
 1. GitHub ejecuta el CI (por el `push` de las líneas 4-5).
 2. Railway espera el resultado.
@@ -6054,7 +6054,7 @@ Archivo `tests/test_mux_webhook.py`, completo:
 4   import pytest
 5   from pydantic import SecretStr
 6
-7   from vimeo_backend.videos.providers.mux_webhook import (
+7   from mr_miniott_backend.videos.providers.mux_webhook import (
 8       InvalidWebhookSignatureError,
 9       WebhookNotConfiguredError,
 10      extract_video_ids,
@@ -6387,7 +6387,7 @@ Todo se hace en los paneles; no hay que tocar código.
    - *Si fuera otro entorno:* Mux nunca avisaría de nuestros vídeos y se quedarían en `uploading` o `processing`.
 3. Crear un webhook con esta dirección, exactamente:
    ```
-   https://vimeo-backend-production.up.railway.app/webhooks/mux
+   https://mr-miniott-backend-production.up.railway.app/webhooks/mux
    ```
    Con `https` (ver 10.2.4), `webhooks` en plural y sin `/` al final.
 4. En esa misma página está su **Signing Secret**. Se copia directamente a Railway (paso siguiente). No se pega en ningún archivo ni se comparte.
@@ -6396,17 +6396,17 @@ Todo se hace en los paneles; no hay que tocar código.
 
 #### 10.17.2 Poner el secreto en Railway
 
-1. Railway → servicio `vimeo-backend` → **Variables** → **New Variable**.
-   - Nombre: `MUX_WEBHOOK_SECRET`. Tiene que coincidir con `mux_webhook_secret` de [config.py:19](../src/vimeo_backend/core/config.py#L19). Con otro nombre, la app no lo encuentra y sigue respondiendo 503.
+1. Railway → servicio `mr-miniott-backend` → **Variables** → **New Variable**.
+   - Nombre: `MUX_WEBHOOK_SECRET`. Tiene que coincidir con `mux_webhook_secret` de [config.py:19](../src/mr_miniott_backend/core/config.py#L19). Con otro nombre, la app no lo encuentra y sigue respondiendo 503.
    - Valor: el Signing Secret, sin espacios ni comillas.
 2. **Sellarla** (ver 10.2.3).
 3. Aplicar los cambios y esperar a que el despliegue esté **Active**. Hasta entonces, la app no tiene la variable nueva.
 
-**Comprobación (Postman):** `POST https://vimeo-backend-production.up.railway.app/webhooks/mux`, sin cuerpo y sin cabeceras.
+**Comprobación (Postman):** `POST https://mr-miniott-backend-production.up.railway.app/webhooks/mux`, sin cuerpo y sin cabeceras.
 
 | Antes (sin secreto) | Después (con secreto) |
 |---|---|
-| **503** `{"detail": "Webhook is not configured"}` y en Deploy Logs: `WARNING vimeo_backend.videos.router: Mux webhook received but MUX_WEBHOOK_SECRET is not set` | **400** `{"detail": "Invalid webhook signature"}` |
+| **503** `{"detail": "Webhook is not configured"}` y en Deploy Logs: `WARNING mr_miniott_backend.videos.router: Mux webhook received but MUX_WEBHOOK_SECRET is not set` | **400** `{"detail": "Invalid webhook signature"}` |
 
 El 400 demuestra que funciona: la app ya tiene el secreto e intenta comprobar la firma. La petición de Postman no lleva `Mux-Signature`, así que la rechaza. Igual que rechazaría a cualquiera que intentara hacerse pasar por Mux.
 
@@ -6425,7 +6425,7 @@ uv run pytest
 
 Lo esperado: Ruff sin errores y **179 passed** (176 al cerrar el paso 6, ver 10.21).
 
-En local, con `uv run fastapi dev src/vimeo_backend/main.py`, `/docs` muestra el grupo **Webhooks**, y `POST /webhooks/mux` responde **503** (en local no hay secreto, o la línea está vacía).
+En local, con `uv run fastapi dev src/mr_miniott_backend/main.py`, `/docs` muestra el grupo **Webhooks**, y `POST /webhooks/mux` responde **503** (en local no hay secreto, o la línea está vacía).
 
 La prueba real es contra **Railway**, con un vídeo de verdad. Se hizo con **Postman**. Las mismas peticiones se pueden hacer con PowerShell (como en 9.16), cambiando `http://127.0.0.1:8000` por la dirección de Railway.
 
@@ -6438,7 +6438,7 @@ La prueba real es contra **Railway**, con un vídeo de verdad. Se hizo con **Pos
 |---|---|
 | `supabase_url` | `https://<project-id>.supabase.co` (sin `/` al final) |
 | `publishable_key` | La clave `sb_publishable_...` (ver 9.15) |
-| `api_url` | `https://vimeo-backend-production.up.railway.app` (con `https`) |
+| `api_url` | `https://mr-miniott-backend-production.up.railway.app` (con `https`) |
 
 3. **Seleccionar** el entorno `vimeo-railway` en el desplegable de arriba a la derecha. Si no se selecciona, `{{api_url}}` no se sustituye y los scripts no tienen dónde guardar los datos.
 
@@ -6523,7 +6523,7 @@ Notas:
 - **4b** demuestra que en Railway se exige el código del móvil (`ADMIN_REQUIRE_MFA=true`). El token del login "a medias" es `aal1` (ver 9.16).
 - **6:** `size_bytes` es el tamaño del archivo. En Windows: botón derecho en el vídeo → **Propiedades** → el número entre paréntesis de **Tamaño** (no "Tamaño en disco").
 - **7:** es **`PUT`**, no `POST`. Con `POST`, Mux responde **405 "Method Not Allowed"**. Va con **No Auth** para no enviar nuestro token a Mux, que no lo necesita.
-- **8:** `GET /admin/videos/{id}` **solo lee la base de datos y no pregunta a Mux** ([router.py:61-67](../src/vimeo_backend/videos/router.py#L61-L67)). Si sale `ready`, **solo puede haberlo guardado el webhook**. Mientras se espera, **no** hay que abrir `GET /admin/videos` (la lista) ni `refresh-status`: esas dos sí preguntan a Mux, y la prueba ya no demostraría nada.
+- **8:** `GET /admin/videos/{id}` **solo lee la base de datos y no pregunta a Mux** ([router.py:61-67](../src/mr_miniott_backend/videos/router.py#L61-L67)). Si sale `ready`, **solo puede haberlo guardado el webhook**. Mientras se espera, **no** hay que abrir `GET /admin/videos` (la lista) ni `refresh-status`: esas dos sí preguntan a Mux, y la prueba ya no demostraría nada.
 
 | Resultado de la 8 | Qué significa |
 |---|---|
@@ -6536,8 +6536,8 @@ Notas:
 | # | Paso | Lo esperado |
 |---|---|---|
 | — | En el panel de Mux (mismo entorno), abrir el asset recién subido y **borrarlo**. Comprobar la fecha y la duración para no borrar otro | — |
-| 8 | Repetir la petición 8 al cabo de unos 10 segundos | **`"status": "error"`** (el `playback_id` sigue apareciendo: con `error`, solo cambia el estado, ver [service.py:162-172](../src/vimeo_backend/videos/service.py#L162-L172)) |
-| 9 | `DELETE {{api_url}}/admin/videos/{{video_id}}` con Bearer `{{admin_token}}` | **204**. Funciona aunque el asset ya no exista en Mux, porque el borrado acepta el 404 de Mux ([mux.py:59](../src/vimeo_backend/videos/providers/mux.py#L59)) |
+| 8 | Repetir la petición 8 al cabo de unos 10 segundos | **`"status": "error"`** (el `playback_id` sigue apareciendo: con `error`, solo cambia el estado, ver [service.py:162-172](../src/mr_miniott_backend/videos/service.py#L162-L172)) |
+| 9 | `DELETE {{api_url}}/admin/videos/{{video_id}}` con Bearer `{{admin_token}}` | **204**. Funciona aunque el asset ya no exista en Mux, porque el borrado acepta el 404 de Mux ([mux.py:59](../src/mr_miniott_backend/videos/providers/mux.py#L59)) |
 
 **La Data API (ver 10.4):**
 
@@ -6573,7 +6573,7 @@ El token dura **1 hora**. Si caduca (401), se repiten las peticiones 1-3. Convie
 | Mensajes normales en rojo | `INFO: Waiting for application startup.` con `level: error` | Railway marca todo lo que llega por stderr como error | Mirar `message`, no `level` (ver 10.3) |
 | La app no cargaba en local | pytest no podía importar la app | Errata al copiar: `status.HTTP_2024_NO_CONTENT` en `router.py` (línea 124) | `HTTP_204_NO_CONTENT`. Es el ejemplo de por qué existe el CI (ver 10.15) |
 | `get_state` roto al copiar | Sin error visible al principio | En `mux.py` faltaba la línea 51 y la 52 había quedado dentro del `if` | Copiar las líneas 49-52 exactamente (ver 10.9) |
-| "Path does not exist" al arrancar | `uv run fastapi dev src/app/main.py` | Esa es la ruta de la **plantilla** | En este proyecto: `uv run fastapi dev src/vimeo_backend/main.py` |
+| "Path does not exist" al arrancar | `uv run fastapi dev src/app/main.py` | Esa es la ruta de la **plantilla** | En este proyecto: `uv run fastapi dev src/mr_miniott_backend/main.py` |
 | Subida a Mux con 405 | Postman: `POST {{upload_url}}` → "Method Not Allowed" | La subida directa a Mux es con `PUT` | `PUT`, Body → binary (ver 10.18.3) |
 | 403 en `/admin/me` en Railway | "Two-step verification required" | Se usó el token del login con contraseña (`aal1`), no el de después del código | Usar `{{admin_token}}` (peticiones 2-3) |
 | `GET /admin/videos/{id}` no sirve para probar `mux.py` | Responde 200 aunque `mux.py` esté mal | Esa ruta solo lee la base de datos (ver 10.18.3) | `mux.py` se probó con el asset borrado en Mux (petición 8 después del borrado) |
@@ -6645,8 +6645,8 @@ Que las respuestas no cambiaran se comprobó con los propios tests: `tests/test_
 
 | Archivo | Paso | Ver |
 |---|---|---|
-| `src/vimeo_backend/videos/router.py` | 6.5 y 6.6 | 10.11, líneas 131-138 |
-| `src/vimeo_backend/videos/providers/mux_webhook.py` | 6.6 | 10.8, líneas 6 y 13-29 |
+| `src/mr_miniott_backend/videos/router.py` | 6.5 y 6.6 | 10.11, líneas 131-138 |
+| `src/mr_miniott_backend/videos/providers/mux_webhook.py` | 6.6 | 10.8, líneas 6 y 13-29 |
 | `tests/test_videos.py` | 6.5 | 10.16, líneas 405-421 (+1 test) |
 | `tests/test_mux_webhook.py` | 6.6 | 10.16, líneas 1-68 (+2 tests) |
 
@@ -6656,7 +6656,7 @@ Que las respuestas no cambiaran se comprobó con los propios tests: `tests/test_
 
 ## 11. Cómo arrancar y comprobar el proyecto
 
-Todos los comandos se ejecutan en la terminal, dentro de la carpeta `vimeo-backend`.
+Todos los comandos se ejecutan en la terminal, dentro de la carpeta `mr_miniott_backend`.
 
 ### Primera vez en un ordenador nuevo
 
@@ -6669,7 +6669,7 @@ Todos los comandos se ejecutan en la terminal, dentro de la carpeta `vimeo-backe
 
 | Comando | Qué hace |
 |---|---|
-| `uv run fastapi dev src/vimeo_backend/main.py` | Arranca la API en modo desarrollo. Se reinicia sola al guardar cambios. |
+| `uv run fastapi dev src/mr_miniott_backend/main.py` | Arranca la API en modo desarrollo. Se reinicia sola al guardar cambios. |
 | `uv run pytest` | Ejecuta los tests. |
 | `uv run ruff check .` | Revisa el estilo del código. |
 | `uv run ruff check --fix .` | Corrige automáticamente lo que se pueda. |
@@ -6690,7 +6690,7 @@ Todos los comandos se ejecutan en la terminal, dentro de la carpeta `vimeo-backe
 
 ### La API publicada en Railway
 
-Las mismas rutas, cambiando `http://127.0.0.1:8000` por `https://vimeo-backend-production.up.railway.app` (siempre con `https://`, ver 10.2.4). Por ejemplo, https://vimeo-backend-production.up.railway.app/health. Se despliega sola al fusionar una PR en `master` con el CI en verde (ver 10.15). Para probar las rutas de administración, ver 10.18.
+Las mismas rutas, cambiando `http://127.0.0.1:8000` por `https://mr-miniott-backend-production.up.railway.app` (siempre con `https://`, ver 10.2.4). Por ejemplo, https://mr-miniott-backend-production.up.railway.app/health. Se despliega sola al fusionar una PR en `master` con el CI en verde (ver 10.15). Para probar las rutas de administración, ver 10.18.
 
 ---
 
@@ -6720,3 +6720,4 @@ En la tabla, los pasos aparecen en el orden en que se hacen. El paso 5 se hizo a
 | 2026-12-21 | Paso 4 (login del administrador con Supabase Auth, verificación en dos pasos y rutas de administración protegidas). Se actualizan las secciones 1, 2, 3, 4.4, 4.5, 5.2 y 8.20, las notas de 7.1 y 8.5, y las secciones de arrancar y de lo que falta. Las antiguas secciones 9, 10 y 11 pasan a ser 10, 11 y 12. |
 | 2026-12-23 | Paso 6 (publicación en Railway, aviso automático de Mux con webhook, CI con GitHub Actions y Data API de Supabase apagada). Se actualizan las secciones 1, 2, 4.4, 4.5, 8.4, 8.18, 8.20, 9.16 y 9.17, y las secciones de arrancar y de lo que falta. Las antiguas secciones 10, 11 y 12 pasan a ser 11, 12 y 13. |
 | 2026-12-23 | Pasos 6.5 y 6.6: el secreto del webhook vacío cuenta como "no configurado", y la comprobación de la firma lanza errores con nombre propio. Nueva sección 10.21. Se actualizan 10.5.5, 10.6, 10.7, 10.8, 10.11, 10.13, 10.16, 10.18 y 10.20. |
+| 2026-12-29 | Cambio de nombre del proyecto: `vimeo-backend` pasa a ser `mr_miniott_backend` (repositorio de GitHub y carpeta), `mr-miniott-backend` (nombre en `pyproject.toml`, servicio de Railway y dirección `https://mr-miniott-backend-production.up.railway.app`) y `mr_miniott_backend` (paquete de Python en `src/`). La API se llama "MR MiniOTT Backend". El webhook de Mux apunta a la dirección nueva. Se actualizan todas las menciones de la guía, menos las que hablan de Vimeo como plataforma de vídeo. |
